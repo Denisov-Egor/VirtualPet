@@ -1,7 +1,7 @@
 #include "Game.hpp"
-#include "Pet.hpp"
 
-int main() {
+int main()
+{
   Game game;
 
   game.run();

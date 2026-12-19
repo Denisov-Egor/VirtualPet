@@ -6,10 +6,6 @@ void Pet::displayInfo() const
 {
   std::cout << "=== МОЙ ПИТОМЕЦ ===\n";
 
-  std::cout << "       /\\_/\\\\\n"
-            << "      ( o.o )\n"
-            << "       > ^ <\n\n";
-
   std::cout << "Имя: " << name << '\n';
   std::cout << "Сытость: " << satiety << '\n';
   std::cout << "Энергия: " << energy << '\n';

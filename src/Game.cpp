@@ -1,10 +1,14 @@
 #include "Game.hpp"
+#include "Logo.hpp"
 #include "Pet.hpp"
 
 #include <iostream>
 
-void Game::run() {
+void Game::run()
+{
   Pet pet;
+
+  displayLogo();
 
   std::cout << "Добро пожаловать в Virtual Pet!\n\n";
 
