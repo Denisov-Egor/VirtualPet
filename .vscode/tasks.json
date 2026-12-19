@@ -1,4 +1,3 @@
-
 {
   "version": "2.0.0",
   "tasks": [
@@ -15,10 +14,12 @@
         "-Wformat=2",
         "-Wconversion",
         "-Wsign-conversion",
-        "${workspaceFolder}/main.cpp",
-        "${workspaceFolder}/Pet.cpp",
+        "-I",
+        "${workspaceFolder}/include",
+        "${workspaceFolder}/src/main.cpp",
+        "${workspaceFolder}/src/Pet.cpp",
+        "${workspaceFolder}/src/Game.cpp",
         "-o",
-        "${workspaceFolder}/Game.cpp",
         "${workspaceFolder}/VirtualPet"
       ],
       "group": {
