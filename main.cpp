@@ -1,14 +1,10 @@
+#include "Game.hpp"
 #include "Pet.hpp"
 
 int main() {
-  Pet pet("МистерКот");
+  Game game;
 
-  pet.displayInfo();
-
-  pet.decreaseSatiety();
-  pet.feed();
-
-  pet.displayInfo();
+  game.run();
 
   return 0;
 }

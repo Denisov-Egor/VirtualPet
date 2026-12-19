@@ -4,7 +4,6 @@
 
 void Pet::displayInfo() const
 {
-
   std::cout << "=== МОЙ ПИТОМЕЦ ===\n";
 
   std::cout << "       /\\_/\\\\\n"
@@ -38,7 +37,6 @@ void Pet::feed()
 
 void Pet::decreaseSatiety()
 {
-  // Голодный питомец не может выполнять действия.
   if (satiety == 0)
   {
     std::cout << "Питомец голоден! Сначала покорми его.\n";

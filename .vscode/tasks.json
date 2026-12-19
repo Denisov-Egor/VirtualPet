@@ -18,6 +18,7 @@
         "${workspaceFolder}/main.cpp",
         "${workspaceFolder}/Pet.cpp",
         "-o",
+        "${workspaceFolder}/Game.cpp",
         "${workspaceFolder}/VirtualPet"
       ],
       "group": {

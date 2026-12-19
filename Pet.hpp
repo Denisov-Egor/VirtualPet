@@ -13,8 +13,8 @@ private:
   int health;
 
 public:
-  Pet(const std::string &petName)
-      : name(petName), satiety(100), energy(100), mood(80), health(100) {}
+  Pet()
+      : name("МистерКот"), satiety(100), energy(100), mood(80), health(100) {}
 
   void displayInfo() const;
 
