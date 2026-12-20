@@ -115,21 +115,17 @@ void Pet::sleep() {
 }
 
 void Pet::updateHealth() {
-  if (satiety == 0 || energy == 0)
-  {
+  if (satiety == 0 || energy == 0) {
     health -= 5;
-  }else 
-  {
+  } else {
     health += 2;
   }
 
-  if (health < 0)
-  {
+  if (health < 0) {
     health = 0;
   }
-  
-  if (health > 100)
-  {
+
+  if (health > 100) {
     health = 100;
   }
 }
