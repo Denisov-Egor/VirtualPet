@@ -33,6 +33,9 @@ void Game::menu(const std::string& greeting) {
 
   std::cout << "1. Посмотреть питомца\n";
   std::cout << "2. Покормить питомца\n";
+  std::cout << "3. Поиграть с питомцем\n";
+  std::cout << "4. Погладить питомца\n";
+  std::cout << "5. Уложить питомца спать\n";
   std::cout << "0. Выйти из игры\n\n";
 
   std::cout << "Твой выбор: ";
@@ -59,23 +62,43 @@ void Game::run() {
     }
 
     switch (choice) {
-      case 1:
-        pet.displayInfo();
-        displaySeparator();
-        break;
+    case 1:
+      displaySeparator();
+      pet.displayInfo();
+      displaySeparator();
+      break;
 
-      case 2:
-        pet.feed();
-        displaySeparator();
-        break;
+    case 2:
+      displaySeparator();
+      pet.feed();
+      displaySeparator();
+      break;
 
-      case 0:
-        std::cout << "\nДо встречи! Береги своего питомца!\n";
-        break;
+    case 3:
+      displaySeparator();
+      pet.play();
+      displaySeparator();
+      break;
 
-      default:
-        std::cout << "\nОшибка: неверный пункт меню.\n\n";
-        break;
+    case 4:
+      displaySeparator();
+      pet.pet();
+      displaySeparator();
+      break;
+
+    case 5:
+      displaySeparator();
+      pet.sleep();
+      displaySeparator();
+      break;
+
+    case 0:
+      std::cout << "\nДо встречи! Береги своего питомца!\n";
+      break;
+
+    default:
+      std::cout << "\nОшибка: неверный пункт меню.\n\n";
+      break;
     }
   }
 }
