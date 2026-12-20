@@ -1,20 +1,52 @@
+# clang-format -i src/Game.cpp
+
 
 BasedOnStyle: LLVM
 
+# Язык и стандарт
+Language: Cpp
+Standard: c++20
+
+# Отступы
 IndentWidth: 2
 TabWidth: 2
 UseTab: Never
 
+# Длина строки
 ColumnLimit: 80
 
-BreakBeforeBraces: Allman
-AllowShortFunctionsOnASingleLine: Empty
+# Фигурные скобки
+BreakBeforeBraces: Attach
+
+# Функции
+AllowShortFunctionsOnASingleLine: None
+AllowShortLambdasOnASingleLine: None
+
+# Условия и циклы
 AllowShortIfStatementsOnASingleLine: Never
 AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
 
+# Switch и enum
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortEnumsOnASingleLine: false
+IndentCaseLabels: false
+
+# Указатели и ссылки
 PointerAlignment: Left
 ReferenceAlignment: Left
 
+# Конструкторы
+BreakConstructorInitializers: BeforeComma
+PackConstructorInitializers: NextLineOnly
+
+# Include
 SortIncludes: CaseSensitive
 
+# Пробелы
 SpaceBeforeParens: ControlStatements
+SpaceAfterCStyleCast: false
+
+# Классы
+AccessModifierOffset: -2
+EmptyLineBeforeAccessModifier: Never
