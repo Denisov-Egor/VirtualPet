@@ -4,8 +4,7 @@
 
 #include <iostream>
 
-void Game::menu()
-{
+void Game::menu() {
   std::cout << "\n===== ВИРТУАЛЬНЫЙ ПИТОМЕЦ =====\n\n";
   std::cout << "1. Покормить\n";
   std::cout << "2. Посмотреть питомца\n";
@@ -13,8 +12,7 @@ void Game::menu()
   std::cout << "Выберите действие: ";
 }
 
-void Game::run()
-{
+void Game::run() {
   Pet pet;
   int choice;
   displayLogo();
@@ -23,13 +21,11 @@ void Game::run()
 
   pet.displayInfo();
 
-  while (choice != 0)
-  {
+  while (choice != 0) {
     menu();
     std::cin >> choice;
 
-    switch (choice)
-    {
+    switch (choice) {
     case 1:
 
       break;

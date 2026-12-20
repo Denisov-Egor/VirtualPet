@@ -2,8 +2,7 @@
 
 #include <iostream>
 
-void displayLogo()
-{
+void displayLogo() {
   std::cout << "\n";
   std::cout << "             /\\_/\\\\\n";
   std::cout << "            ( o.o )\n";

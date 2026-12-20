@@ -1,8 +1,7 @@
 #ifndef GAME_HPP
 #define GAME_HPP
 
-class Game
-{
+class Game {
 public:
   void run();
   void menu();

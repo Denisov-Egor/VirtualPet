@@ -1,5 +1,5 @@
-# clang-format -i src/Game.cpp
-
+# clang-format -i 1.cpp
+# find . -type f \( -name "*.cpp" -o -name "*.hpp" \) -not -path "./.git/*" -exec clang-format -i {} +
 
 BasedOnStyle: LLVM
 

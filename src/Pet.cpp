@@ -2,8 +2,7 @@
 
 #include <iostream>
 
-void Pet::displayInfo() const
-{
+void Pet::displayInfo() const {
   std::cout << "=== МОЙ ПИТОМЕЦ ===\n";
 
   std::cout << "Имя: " << name << '\n';
@@ -13,36 +12,30 @@ void Pet::displayInfo() const
   std::cout << "Здоровье: " << health << '\n';
 }
 
-void Pet::feed()
-{
-  if (satiety >= 100)
-  {
+void Pet::feed() {
+  if (satiety >= 100) {
     std::cout << "Питомец уже накормлен!\n";
     return;
   }
 
   satiety += 20;
 
-  if (satiety > 100)
-  {
+  if (satiety > 100) {
     satiety = 100;
   }
 
   std::cout << "Питомец покушал!\n";
 }
 
-void Pet::decreaseSatiety()
-{
-  if (satiety == 0)
-  {
+void Pet::decreaseSatiety() {
+  if (satiety == 0) {
     std::cout << "Питомец голоден! Сначала покорми его.\n";
     return;
   }
 
   satiety -= 10;
 
-  if (satiety <= 0)
-  {
+  if (satiety <= 0) {
     satiety = 0;
     std::cout << "Питомец голоден! Сначала покорми его.\n";
   }
