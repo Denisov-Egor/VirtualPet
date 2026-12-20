@@ -3,13 +3,13 @@
 #include <iostream>
 
 void Pet::displayInfo() const {
-  std::cout << "=== МОЙ ПИТОМЕЦ ===\n";
+  std::cout << "\n";
+  std::cout << "Твой питомец — " << name << "\n";
 
-  std::cout << "Имя: " << name << '\n';
-  std::cout << "Сытость: " << satiety << '\n';
-  std::cout << "Энергия: " << energy << '\n';
-  std::cout << "Настроение: " << mood << '\n';
-  std::cout << "Здоровье: " << health << '\n';
+  std::cout << "Сытость:     " << satiety << "/100\n";
+  std::cout << "Энергия:     " << energy << "/100\n";
+  std::cout << "Настроение:  " << mood << "/100\n";
+  std::cout << "Здоровье:    " << health << "/100\n";
 }
 
 void Pet::feed() {

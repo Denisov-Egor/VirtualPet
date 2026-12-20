@@ -3,36 +3,79 @@
 #include "Pet.hpp"
 
 #include <iostream>
+#include <limits>
+#include <random>
+#include <string>
 
-void Game::menu() {
-  std::cout << "\n===== ВИРТУАЛЬНЫЙ ПИТОМЕЦ =====\n\n";
-  std::cout << "1. Покормить\n";
-  std::cout << "2. Посмотреть питомца\n";
-  std::cout << "0. Выйти\n\n";
-  std::cout << "Выберите действие: ";
+std::string Game::getRandomGreeting() {
+  const std::string greetings[] = {"Мяу! Чем займёмся сегодня?",
+                                   "Твой пушистый друг готов к приключениям!",
+                                   "Что интересного сделаем сегодня?",
+                                   "Пора немного повеселиться!",
+                                   "Чем порадуем нашего котика?",
+                                   "Мяу! Я рад тебя видеть!",
+                                   "Как проведём время вместе?"};
+
+  static std::random_device rd;
+  static std::mt19937 generator(rd());
+  std::uniform_int_distribution<int> distribution(0, 6);
+
+  return greetings[distribution(generator)];
+}
+
+void Game::displaySeparator() {
+  std::cout << "\n----------------------------------------\n";
+}
+
+void Game::menu(const std::string& greeting) {
+  std::cout << "\n";
+  std::cout << greeting << "\n\n";
+
+  std::cout << "1. Посмотреть питомца\n";
+  std::cout << "2. Покормить питомца\n";
+  std::cout << "0. Выйти из игры\n\n";
+
+  std::cout << "Твой выбор: ";
 }
 
 void Game::run() {
   Pet pet;
-  int choice;
-  displayLogo();
+  int choice = -1;
+  std::string greeting = getRandomGreeting();
 
-  std::cout << "Добро пожаловать в Virtual Pet!\n\n";
+  displayLogo();
 
   pet.displayInfo();
 
   while (choice != 0) {
-    menu();
-    std::cin >> choice;
+    menu(greeting);
+
+    if (!(std::cin >> choice)) {
+      std::cin.clear();
+      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+      std::cout << "\nОшибка: необходимо ввести число!\n\n";
+      continue;
+    }
 
     switch (choice) {
-    case 1:
+      case 1:
+        pet.displayInfo();
+        displaySeparator();
+        break;
 
-      break;
+      case 2:
+        pet.feed();
+        displaySeparator();
+        break;
 
-    default:
-      std::cout << "Ошибка: не верный пункт меню.\n";
-      break;
+      case 0:
+        std::cout << "\nДо встречи! Береги своего питомца!\n";
+        break;
+
+      default:
+        std::cout << "\nОшибка: неверный пункт меню.\n\n";
+        break;
     }
   }
 }
