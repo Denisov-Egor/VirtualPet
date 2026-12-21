@@ -1,11 +1,10 @@
-
 #include "Pet.hpp"
 
 #include <iostream>
 
 void Pet::displayInfo() const {
-  std::cout << "\n";
-  std::cout << "Твой питомец — " << name << "\n";
+  std::cout << '\n';
+  std::cout << "Твой питомец — " << name << '\n';
 
   std::cout << "Сытость:     " << satiety << "/100\n";
   std::cout << "Энергия:     " << energy << "/100\n";
@@ -49,7 +48,7 @@ bool Pet::decreaseSatiety() {
 
   satiety -= 10;
 
-  if (satiety <= 0) {
+  if (satiety < 0) {
     satiety = 0;
     std::cout << "Питомец голоден! Сначала покорми его.\n";
   }
@@ -99,11 +98,6 @@ bool Pet::pet() {
 }
 
 bool Pet::sleep() {
-  if (energy >= 100) {
-    std::cout << "Питомец полон энергии и не хочет спать!\n";
-    return false;
-  }
-
   satiety -= 10;
 
   if (satiety < 0) {
@@ -113,11 +107,9 @@ bool Pet::sleep() {
 
   energy = 100;
 
-  std::cout << "Питомец полностью восстановил силы!\n";
-
   updateHealth();
 
-  std::cout << "Питомец сладко поспал!\n";
+  std::cout << "Питомец сладко поспал и полностью восстановил силы!\n";
   return true;
 }
 

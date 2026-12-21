@@ -30,7 +30,7 @@ void Game::displaySeparator() {
 }
 
 void Game::menu(const std::string& greeting) {
-  std::cout << "\n";
+  std::cout << '\n';
   std::cout << greeting << "\n\n";
 
   std::cout << "1. Посмотреть питомца\n";
@@ -48,7 +48,7 @@ void Game::run() {
   GameTime gameTime;
 
   int choice = -1;
-  std::string greeting = getRandomGreeting();
+  const std::string greeting = getRandomGreeting();
 
   displayLogo();
 
@@ -116,7 +116,9 @@ void Game::run() {
     case 5:
       displaySeparator();
 
-      if (pet.sleep()) {
+      if (gameTime.getPeriod() != "Ночь") {
+        std::cout << "Питомец ложится спать только ночью!\n";
+      } else if (pet.sleep()) {
         gameTime.sleepUntilMorning();
       }
 

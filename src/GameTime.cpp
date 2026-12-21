@@ -1,4 +1,3 @@
-
 #include "GameTime.hpp"
 
 #include <iomanip>
@@ -19,30 +18,59 @@ void GameTime::updateRealTime() {
 
   fractionalMinutes += elapsedTime.count() * 1.2;
 
-  const int elapsedMinutes = static_cast<int>(fractionalMinutes);
+  const long long elapsedMinutes =
+      static_cast<long long>(fractionalMinutes);
 
   if (elapsedMinutes > 0) {
     advanceTime(elapsedMinutes);
-    fractionalMinutes -= elapsedMinutes;
+    fractionalMinutes -= static_cast<double>(elapsedMinutes);
   }
 }
 
-void GameTime::advanceTime(int additionalMinutes) {
-  minutes += additionalMinutes;
+void GameTime::advanceTime(long long additionalMinutes) {
+  if (additionalMinutes <= 0) {
+    return;
+  }
 
-  hours += minutes / 60;
-  minutes %= 60;
+  const long long minutesPerDay = 24 * 60;
+  const long long nightStart = 23 * 60;
 
-  hours %= 24;
+  const long long currentTotalMinutes = hours * 60 + minutes;
+  const long long newTotalMinutes =
+      currentTotalMinutes + additionalMinutes;
+
+  long long nextNightStart =
+      (currentTotalMinutes / minutesPerDay) * minutesPerDay + nightStart;
+
+  if (nextNightStart <= currentTotalMinutes) {
+    nextNightStart += minutesPerDay;
+  }
+
+  if (newTotalMinutes >= nextNightStart) {
+    nightPending = true;
+  }
+
+  const long long minutesOfDay = newTotalMinutes % minutesPerDay;
+
+  hours = static_cast<int>(minutesOfDay / 60);
+  minutes = static_cast<int>(minutesOfDay % 60);
 }
 
 void GameTime::sleepUntilMorning() {
   hours = 6;
   minutes = 0;
+
+  nightPending = false;
   fractionalMinutes = 0.0;
+
+  lastRealUpdate = std::chrono::steady_clock::now();
 }
 
 std::string GameTime::getPeriod() const {
+  if (nightPending) {
+    return "Ночь";
+  }
+
   if (hours >= 6 && hours < 12) {
     return "Утро";
   }
