@@ -12,7 +12,6 @@ private:
   int health;
 
   void updateHealth();
-
 public:
   Pet()
       : name("МистерКот"), satiety(100), energy(100), mood(100), health(100) {

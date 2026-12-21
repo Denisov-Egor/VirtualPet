@@ -15,7 +15,6 @@ private:
       std::chrono::steady_clock::now();
 
   double fractionalMinutes = 0.0;
-
 public:
   void displayTime() const;
   void updateRealTime();

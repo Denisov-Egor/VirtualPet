@@ -18,8 +18,7 @@ void GameTime::updateRealTime() {
 
   fractionalMinutes += elapsedTime.count() * 1.2;
 
-  const long long elapsedMinutes =
-      static_cast<long long>(fractionalMinutes);
+  const long long elapsedMinutes = static_cast<long long>(fractionalMinutes);
 
   if (elapsedMinutes > 0) {
     advanceTime(elapsedMinutes);
@@ -36,8 +35,7 @@ void GameTime::advanceTime(long long additionalMinutes) {
   const long long nightStart = 23 * 60;
 
   const long long currentTotalMinutes = hours * 60 + minutes;
-  const long long newTotalMinutes =
-      currentTotalMinutes + additionalMinutes;
+  const long long newTotalMinutes = currentTotalMinutes + additionalMinutes;
 
   long long nextNightStart =
       (currentTotalMinutes / minutesPerDay) * minutesPerDay + nightStart;
