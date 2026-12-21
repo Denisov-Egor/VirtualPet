@@ -1,0 +1,23 @@
+#ifndef GAME_TIME_HPP
+#define GAME_TIME_HPP
+
+#include <chrono>
+#include <string>
+
+class GameTime {
+private:
+  int hours = 6;
+  int minutes = 0;
+
+  std::chrono::steady_clock::time_point lastRealUpdate = std::chrono::steady_clock::now();
+
+  double fractionalMinutes = 0.0;
+public:
+  void displayTime() const;
+  void updateRealTime();
+  void advanceTime(int additionalMinutes);
+  void sleepUntilMorning();
+  std::string getPeriod() const;
+};
+
+#endif

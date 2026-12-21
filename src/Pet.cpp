@@ -1,3 +1,4 @@
+
 #include "Pet.hpp"
 
 #include <iostream>
@@ -12,10 +13,10 @@ void Pet::displayInfo() const {
   std::cout << "Здоровье:    " << health << "/100\n";
 }
 
-void Pet::feed() {
+bool Pet::feed() {
   if (satiety >= 100) {
     std::cout << "Питомец уже накормлен!\n";
-    return;
+    return false;
   }
 
   satiety += 20;
@@ -37,12 +38,13 @@ void Pet::feed() {
   updateHealth();
 
   std::cout << "Питомец покушал!\n";
+  return true;
 }
 
-void Pet::decreaseSatiety() {
+bool Pet::decreaseSatiety() {
   if (satiety == 0) {
     std::cout << "Питомец голоден! Сначала покорми его.\n";
-    return;
+    return false;
   }
 
   satiety -= 10;
@@ -53,12 +55,13 @@ void Pet::decreaseSatiety() {
   }
 
   updateHealth();
+  return true;
 }
 
-void Pet::play() {
+bool Pet::play() {
   if (energy < 20) {
     std::cout << "Питомец слишком устал и не хочет играть!\n";
-    return;
+    return false;
   }
 
   energy -= 20;
@@ -78,9 +81,10 @@ void Pet::play() {
   updateHealth();
 
   std::cout << "Питомец весело поиграл!\n";
+  return true;
 }
 
-void Pet::pet() {
+bool Pet::pet() {
   mood += 10;
 
   if (mood > 100) {
@@ -91,12 +95,13 @@ void Pet::pet() {
   updateHealth();
 
   std::cout << "Питомцу приятно, его погладили!\n";
+  return true;
 }
 
-void Pet::sleep() {
+bool Pet::sleep() {
   if (energy >= 100) {
     std::cout << "Питомец полон энергии и не хочет спать!\n";
-    return;
+    return false;
   }
 
   satiety -= 10;
@@ -107,11 +112,13 @@ void Pet::sleep() {
   }
 
   energy = 100;
+
   std::cout << "Питомец полностью восстановил силы!\n";
 
   updateHealth();
 
   std::cout << "Питомец сладко поспал!\n";
+  return true;
 }
 
 void Pet::updateHealth() {

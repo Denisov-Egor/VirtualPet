@@ -1,4 +1,5 @@
 #include "Game.hpp"
+#include "GameTime.hpp"
 #include "Logo.hpp"
 #include "Pet.hpp"
 
@@ -8,13 +9,14 @@
 #include <string>
 
 std::string Game::getRandomGreeting() {
-  const std::string greetings[] = {"Мяу! Чем займёмся сегодня?",
-                                   "Твой пушистый друг готов к приключениям!",
-                                   "Что интересного сделаем сегодня?",
-                                   "Пора немного повеселиться!",
-                                   "Чем порадуем нашего котика?",
-                                   "Мяу! Я рад тебя видеть!",
-                                   "Как проведём время вместе?"};
+  const std::string greetings[] = {
+      "Мяу! Чем займёмся сегодня?",
+      "Твой пушистый друг готов к приключениям!",
+      "Что интересного сделаем сегодня?",
+      "Пора немного повеселиться!",
+      "Чем порадуем нашего котика?",
+      "Мяу! Я рад тебя видеть!",
+      "Как проведём время вместе?"};
 
   static std::random_device rd;
   static std::mt19937 generator(rd());
@@ -43,6 +45,8 @@ void Game::menu(const std::string& greeting) {
 
 void Game::run() {
   Pet pet;
+  GameTime gameTime;
+
   int choice = -1;
   std::string greeting = getRandomGreeting();
 
@@ -51,15 +55,24 @@ void Game::run() {
   pet.displayInfo();
 
   while (choice != 0) {
+    gameTime.updateRealTime();
+
+    gameTime.displayTime();
+    std::cout << "Период суток: " << gameTime.getPeriod() << '\n';
+
     menu(greeting);
 
     if (!(std::cin >> choice)) {
       std::cin.clear();
       std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
+      gameTime.updateRealTime();
+
       std::cout << "\nОшибка: необходимо ввести число!\n\n";
       continue;
     }
+
+    gameTime.updateRealTime();
 
     switch (choice) {
     case 1:
@@ -70,25 +83,43 @@ void Game::run() {
 
     case 2:
       displaySeparator();
-      pet.feed();
+
+      if (pet.feed()) {
+        gameTime.advanceTime(30);
+      }
+
       displaySeparator();
       break;
 
     case 3:
       displaySeparator();
-      pet.play();
+
+      if (gameTime.getPeriod() == "Ночь") {
+        std::cout << "Ночью питомец не хочет играть!\n";
+      } else if (pet.play()) {
+        gameTime.advanceTime(60);
+      }
+
       displaySeparator();
       break;
 
     case 4:
       displaySeparator();
-      pet.pet();
+
+      if (pet.pet()) {
+        gameTime.advanceTime(15);
+      }
+
       displaySeparator();
       break;
 
     case 5:
       displaySeparator();
-      pet.sleep();
+
+      if (pet.sleep()) {
+        gameTime.sleepUntilMorning();
+      }
+
       displaySeparator();
       break;
 

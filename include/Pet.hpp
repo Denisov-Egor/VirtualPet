@@ -10,7 +10,9 @@ private:
   int energy;
   int mood;
   int health;
+
   void updateHealth();
+
 public:
   Pet()
       : name("МистерКот"), satiety(100), energy(100), mood(100), health(100) {
@@ -18,11 +20,11 @@ public:
 
   void displayInfo() const;
 
-  void feed();
-  void decreaseSatiety();
-  void play();
-  void sleep();
-  void pet();
+  bool feed();
+  bool decreaseSatiety();
+  bool play();
+  bool sleep();
+  bool pet();
 };
 
 #endif

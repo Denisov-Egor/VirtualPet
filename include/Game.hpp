@@ -8,6 +8,7 @@ private:
   void menu(const std::string& greeting);
   std::string getRandomGreeting();
   void displaySeparator();
+
 public:
   void run();
 };
