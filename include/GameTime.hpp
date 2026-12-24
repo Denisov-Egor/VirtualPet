@@ -8,6 +8,7 @@ class GameTime {
 private:
   int hours = 6;
   int minutes = 0;
+  int dayOfWeek = 0;
 
   bool nightPending = false;
 
@@ -20,6 +21,8 @@ public:
   void updateRealTime();
   void advanceTime(long long additionalMinutes);
   void sleepUntilMorning();
+
+  std::string getDayOfWeek() const;
 
   std::string getPeriod() const;
 };

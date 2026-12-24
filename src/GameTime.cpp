@@ -55,6 +55,12 @@ void GameTime::advanceTime(long long additionalMinutes) {
 }
 
 void GameTime::sleepUntilMorning() {
+  if (!nightPending) {
+    ++dayOfWeek;
+  }
+
+  dayOfWeek %= 7;
+
   hours = 6;
   minutes = 0;
 
@@ -82,4 +88,11 @@ std::string GameTime::getPeriod() const {
   }
 
   return "Ночь";
+}
+
+std::string GameTime::getDayOfWeek() const {
+  const std::string days[] = {"Понедельник", "Вторник", "Среда",      "Четверг",
+                              "Пятница",     "Суббота", "Воскресенье"};
+
+  return days[dayOfWeek];
 }

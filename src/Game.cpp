@@ -3,6 +3,7 @@
 #include "Logo.hpp"
 #include "Pet.hpp"
 
+#include <cstdlib>
 #include <iostream>
 #include <limits>
 #include <random>
@@ -32,14 +33,19 @@ void Game::menu(const std::string& greeting) {
   std::cout << '\n';
   std::cout << greeting << "\n\n";
 
+  std::cout << "-------------- МЕНЮ --------------------\n";
   std::cout << "1. Посмотреть питомца\n";
   std::cout << "2. Покормить питомца\n";
   std::cout << "3. Поиграть с питомцем\n";
   std::cout << "4. Погладить питомца\n";
   std::cout << "5. Уложить питомца спать\n";
-  std::cout << "0. Выйти из игры\n\n";
-
+  std::cout << "0. Выйти из игры\n";
+  std::cout << "========================================\n";
   std::cout << "Твой выбор: ";
+}
+
+void clearScreen() {
+  std::system("clear");
 }
 
 void Game::run() {
@@ -54,10 +60,19 @@ void Game::run() {
   pet.displayInfo();
 
   while (choice != 0) {
+    clearScreen();
+
     gameTime.updateRealTime();
 
+    std::cout << "========================================\n";
+    std::cout << "              VIRTUAL PET\n";
+    std::cout << "========================================\n\n";
+
+    std::cout << "  " << gameTime.getDayOfWeek() << "          ";
     gameTime.displayTime();
-    std::cout << "Период суток: " << gameTime.getPeriod() << '\n';
+    std::cout << "  Период: " << gameTime.getPeriod() << "\n";
+
+    pet.displayInfo();
 
     menu(greeting);
 
@@ -65,9 +80,8 @@ void Game::run() {
       std::cin.clear();
       std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-      gameTime.updateRealTime();
-
-      std::cout << "\nОшибка: необходимо ввести число!\n\n";
+      std::cout << "\nОшибка: необходимо ввести число!\n";
+      std::cin.get();
       continue;
     }
 
