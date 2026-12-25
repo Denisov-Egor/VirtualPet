@@ -22,6 +22,7 @@
         "${workspaceFolder}/src/GameTime.cpp",
         "${workspaceFolder}/src/Logo.cpp",
         "${workspaceFolder}/src/GameUI.cpp",
+        "${workspaceFolder}/src/PetReactions.cpp",
         "-o",
         "${workspaceFolder}/VirtualPet"
       ],

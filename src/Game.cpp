@@ -1,38 +1,26 @@
 #include "Game.hpp"
+
 #include "GameTime.hpp"
 #include "GameUI.hpp"
 #include "Pet.hpp"
+#include "PetReactions.hpp"
 
 #include <iostream>
 #include <limits>
-#include <random>
 #include <string>
-
-std::string Game::getRandomGreeting() {
-  const std::string greetings[] = {"Мяу! Чем займёмся сегодня?",
-                                   "Твой пушистый друг готов к приключениям!",
-                                   "Что интересного сделаем сегодня?",
-                                   "Пора немного повеселиться!",
-                                   "Чем порадуем нашего котика?",
-                                   "Мяу! Я рад тебя видеть!",
-                                   "Как проведём время вместе?"};
-
-  static std::random_device rd;
-  static std::mt19937 generator(rd());
-  std::uniform_int_distribution<int> distribution(0, 6);
-
-  return greetings[distribution(generator)];
-}
 
 void Game::run() {
   Pet pet;
   GameTime gameTime;
   GameUI ui;
+  PetReactions petReactions;
 
   int choice = -1;
 
-  const std::string greeting = getRandomGreeting();
-  std::string lastAction = "Игра началась! Поздоровайся с питомцем.";
+  const std::string greeting =
+      petReactions.getRandomReaction(ReactionType::Greeting);
+
+  std::string lastAction = "Игра началась!";
 
   while (choice != 0) {
     gameTime.updateRealTime();
@@ -53,46 +41,53 @@ void Game::run() {
 
     switch (choice) {
     case 1:
-      lastAction = "Ты посмотрел на своего питомца.";
+      lastAction = petReactions.getRandomReaction(ReactionType::Viewing);
       break;
 
     case 2:
       if (pet.feed()) {
         gameTime.advanceTime(30);
-        lastAction = "Ты покормил питомца.";
+
+        lastAction = "Ты покормил питомца. " +
+                     petReactions.getRandomReaction(ReactionType::Feeding);
       } else {
-        lastAction = "Питомец не голоден.";
+        lastAction = petReactions.getRandomReaction(ReactionType::Refusal);
       }
       break;
 
     case 3:
       if (gameTime.getPeriod() == "Ночь") {
-        lastAction = "Ночью питомец не хочет играть!";
+        lastAction = petReactions.getRandomReaction(ReactionType::Refusal);
       } else if (pet.play()) {
         gameTime.advanceTime(60);
-        lastAction = "Ты поиграл с питомцем.";
+
+        lastAction = "Ты поиграл с питомцем. " +
+                     petReactions.getRandomReaction(ReactionType::Playing);
       } else {
-        lastAction = "Питомец не хочет играть.";
+        lastAction = petReactions.getRandomReaction(ReactionType::Refusal);
       }
       break;
 
     case 4:
       if (pet.pet()) {
         gameTime.advanceTime(15);
-        lastAction = "Ты погладил питомца.";
+
+        lastAction = "Ты погладил питомца. " +
+                     petReactions.getRandomReaction(ReactionType::Petting);
       } else {
-        lastAction = "Не удалось погладить питомца.";
+        lastAction = petReactions.getRandomReaction(ReactionType::Refusal);
       }
       break;
 
     case 5:
       if (gameTime.getPeriod() != "Ночь") {
-        lastAction = "Питомец ложится спать только ночью!";
+        lastAction = petReactions.getRandomReaction(ReactionType::Refusal);
       } else if (pet.sleep()) {
         gameTime.sleepUntilMorning();
-        lastAction = "Питомец поспал. Наступило утро!";
+
+        lastAction = petReactions.getRandomReaction(ReactionType::Sleeping);
       } else {
-        lastAction = "Питомец не смог уснуть.";
+        lastAction = petReactions.getRandomReaction(ReactionType::Refusal);
       }
       break;
 
