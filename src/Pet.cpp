@@ -1,14 +1,18 @@
 #include "Pet.hpp"
 
 #include <iostream>
+#include <iomanip>
 
 void Pet::displayInfo() const {
   std::cout << "\n  " << name << '\n';
 
-  std::cout << "  Сытость: " << satiety << "     | Энергия: " << energy << '\n';
+  std::cout << "  Сытость:    " << std::setw(3) << satiety
+            << "   | Энергия: " << std::setw(3) << energy << '\n';
 
-  std::cout << "  Настроение: " << mood << "  | Здоровье: " << health << '\n';
+  std::cout << "  Настроение: " << std::setw(3) << mood
+            << "   | Здоровье: " << std::setw(3) << health << '\n';
 }
+
 
 bool Pet::feed() {
   if (satiety >= 100) {

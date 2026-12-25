@@ -31,8 +31,8 @@ void GameTime::advanceTime(long long additionalMinutes) {
     return;
   }
 
-  const long long minutesPerDay = 24 * 60;
-  const long long nightStart = 23 * 60;
+  constexpr long long minutesPerDay = 24 * 60;
+  constexpr long long nightStart = 23 * 60;
 
   const long long currentTotalMinutes = hours * 60 + minutes;
   const long long newTotalMinutes = currentTotalMinutes + additionalMinutes;
@@ -48,6 +48,16 @@ void GameTime::advanceTime(long long additionalMinutes) {
     nightPending = true;
   }
 
+  const long long daysPassed = newTotalMinutes / minutesPerDay;
+
+  if (daysPassed > 0) {
+    dayOfWeek = (dayOfWeek + static_cast<int>(daysPassed % 7)) % 7;
+
+    if (nightPending) {
+      dayAdvancedDuringNight = true;
+    }
+  }
+
   const long long minutesOfDay = newTotalMinutes % minutesPerDay;
 
   hours = static_cast<int>(minutesOfDay / 60);
@@ -55,16 +65,15 @@ void GameTime::advanceTime(long long additionalMinutes) {
 }
 
 void GameTime::sleepUntilMorning() {
-  if (!nightPending) {
-    ++dayOfWeek;
+  if (!dayAdvancedDuringNight) {
+    dayOfWeek = (dayOfWeek + 1) % 7;
   }
-
-  dayOfWeek %= 7;
 
   hours = 6;
   minutes = 0;
 
   nightPending = false;
+  dayAdvancedDuringNight = false;
   fractionalMinutes = 0.0;
 
   lastRealUpdate = std::chrono::steady_clock::now();

@@ -11,6 +11,7 @@ private:
   int dayOfWeek = 0;
 
   bool nightPending = false;
+  bool dayAdvancedDuringNight = false;
 
   std::chrono::steady_clock::time_point lastRealUpdate =
       std::chrono::steady_clock::now();
