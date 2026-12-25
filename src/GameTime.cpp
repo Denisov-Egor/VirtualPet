@@ -4,8 +4,8 @@
 #include <iostream>
 
 void GameTime::displayTime() const {
-  std::cout << "Игровое время: " << std::setfill('0') << std::setw(2) << hours
-            << ':' << std::setw(2) << minutes << '\n';
+  std::cout << std::setfill('0') << std::setw(2) << hours << ':' << std::setw(2)
+            << minutes << '\n';
 }
 
 void GameTime::updateRealTime() {

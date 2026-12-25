@@ -1,9 +1,8 @@
 #include "Game.hpp"
 #include "GameTime.hpp"
-#include "Logo.hpp"
+#include "GameUI.hpp"
 #include "Pet.hpp"
 
-#include <cstdlib>
 #include <iostream>
 #include <limits>
 #include <random>
@@ -25,63 +24,28 @@ std::string Game::getRandomGreeting() {
   return greetings[distribution(generator)];
 }
 
-void Game::displaySeparator() {
-  std::cout << "\n----------------------------------------\n";
-}
-
-void Game::menu(const std::string& greeting) {
-  std::cout << '\n';
-  std::cout << greeting << "\n\n";
-
-  std::cout << "-------------- МЕНЮ --------------------\n";
-  std::cout << "1. Посмотреть питомца\n";
-  std::cout << "2. Покормить питомца\n";
-  std::cout << "3. Поиграть с питомцем\n";
-  std::cout << "4. Погладить питомца\n";
-  std::cout << "5. Уложить питомца спать\n";
-  std::cout << "0. Выйти из игры\n";
-  std::cout << "========================================\n";
-  std::cout << "Твой выбор: ";
-}
-
-void clearScreen() {
-  std::system("clear");
-}
-
 void Game::run() {
   Pet pet;
   GameTime gameTime;
+  GameUI ui;
 
   int choice = -1;
+
   const std::string greeting = getRandomGreeting();
-
-  displayLogo();
-
-  pet.displayInfo();
+  std::string lastAction = "Игра началась! Поздоровайся с питомцем.";
 
   while (choice != 0) {
-    clearScreen();
-
     gameTime.updateRealTime();
 
-    std::cout << "========================================\n";
-    std::cout << "              VIRTUAL PET\n";
-    std::cout << "========================================\n\n";
-
-    std::cout << "  " << gameTime.getDayOfWeek() << "          ";
-    gameTime.displayTime();
-    std::cout << "  Период: " << gameTime.getPeriod() << "\n";
-
-    pet.displayInfo();
-
-    menu(greeting);
+    ui.displayScreen(pet, gameTime, lastAction, greeting);
 
     if (!(std::cin >> choice)) {
       std::cin.clear();
       std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 
-      std::cout << "\nОшибка: необходимо ввести число!\n";
+      lastAction = "Ошибка: необходимо ввести число!";
       std::cin.get();
+
       continue;
     }
 
@@ -89,62 +53,58 @@ void Game::run() {
 
     switch (choice) {
     case 1:
-      displaySeparator();
-      pet.displayInfo();
-      displaySeparator();
+      lastAction = "Ты посмотрел на своего питомца.";
       break;
 
     case 2:
-      displaySeparator();
-
       if (pet.feed()) {
         gameTime.advanceTime(30);
+        lastAction = "Ты покормил питомца.";
+      } else {
+        lastAction = "Питомец не голоден.";
       }
-
-      displaySeparator();
       break;
 
     case 3:
-      displaySeparator();
-
       if (gameTime.getPeriod() == "Ночь") {
-        std::cout << "Ночью питомец не хочет играть!\n";
+        lastAction = "Ночью питомец не хочет играть!";
       } else if (pet.play()) {
         gameTime.advanceTime(60);
+        lastAction = "Ты поиграл с питомцем.";
+      } else {
+        lastAction = "Питомец не хочет играть.";
       }
-
-      displaySeparator();
       break;
 
     case 4:
-      displaySeparator();
-
       if (pet.pet()) {
         gameTime.advanceTime(15);
+        lastAction = "Ты погладил питомца.";
+      } else {
+        lastAction = "Не удалось погладить питомца.";
       }
-
-      displaySeparator();
       break;
 
     case 5:
-      displaySeparator();
-
       if (gameTime.getPeriod() != "Ночь") {
-        std::cout << "Питомец ложится спать только ночью!\n";
+        lastAction = "Питомец ложится спать только ночью!";
       } else if (pet.sleep()) {
         gameTime.sleepUntilMorning();
+        lastAction = "Питомец поспал. Наступило утро!";
+      } else {
+        lastAction = "Питомец не смог уснуть.";
       }
-
-      displaySeparator();
       break;
 
     case 0:
-      std::cout << "\nДо встречи! Береги своего питомца!\n";
+      lastAction = "Игра завершена. До встречи!";
       break;
 
     default:
-      std::cout << "\nОшибка: неверный пункт меню.\n\n";
+      lastAction = "Ошибка: неверный пункт меню.";
       break;
     }
   }
+
+  std::cout << "\nДо встречи! Береги своего питомца!\n";
 }
