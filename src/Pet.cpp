@@ -15,13 +15,13 @@ void Pet::displayInfo() const {
 }
 
 bool Pet::setName(const std::string& newName) {
-  std::size_t first = newName.find_first_not_of(" \t\n\r");
+  const std::size_t first = newName.find_first_not_of(" \t\n\r");
 
-  if (newName.empty()) {
+  if (first == std::string::npos) {
     return false;
   }
 
-  std::size_t last = newName.find_last_not_of(" \t\n\r");
+  const std::size_t last = newName.find_last_not_of(" \t\n\r");
 
   name = newName.substr(first, last - first + 1);
 
