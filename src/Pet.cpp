@@ -3,11 +3,9 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
-#include <algorithm>
-#include <cctype>
 
 void Pet::displayInfo() const {
-  std::cout << "\n  " << name << '\n';
+  std::cout << "\n  Имя питомца: " << name << '\n';
 
   std::cout << "  Сытость:    " << std::setw(3) << satiety
             << "   | Энергия: " << std::setw(3) << energy << '\n';
@@ -19,8 +17,7 @@ void Pet::displayInfo() const {
 bool Pet::setName(const std::string& newName) {
   std::size_t first = newName.find_first_not_of(" \t\n\r");
 
-  if (newName.empty())
-  {
+  if (newName.empty()) {
     return false;
   }
 
@@ -28,10 +25,10 @@ bool Pet::setName(const std::string& newName) {
 
   name = newName.substr(first, last - first + 1);
 
-  return true;  
+  return true;
 }
 
-std::string Pet::getName() const{
+std::string Pet::getName() const {
   return name;
 }
 

@@ -91,6 +91,27 @@ void Game::run() {
       }
       break;
 
+    case 6: {
+      std::string newName;
+
+      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+      std::cout << "\nВведите новое имя питомца: ";
+
+      if (std::getline(std::cin, newName)) {
+        if (pet.setName(newName)) {
+          lastAction = "Имя питомца изменено на: " + pet.getName();
+        } else {
+          lastAction = "Имя не может состоять только из пробелов.";
+        }
+      } else {
+        choice = 0;
+        lastAction = "Ввод завершён.";
+      }
+
+      break;
+    }
+
     case 0:
       lastAction = "Игра завершена. До встречи!";
       break;
