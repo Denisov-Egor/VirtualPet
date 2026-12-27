@@ -2,6 +2,9 @@
 
 #include <iomanip>
 #include <iostream>
+#include <string>
+#include <algorithm>
+#include <cctype>
 
 void Pet::displayInfo() const {
   std::cout << "\n  " << name << '\n';
@@ -11,6 +14,25 @@ void Pet::displayInfo() const {
 
   std::cout << "  Настроение: " << std::setw(3) << mood
             << "   | Здоровье: " << std::setw(3) << health << '\n';
+}
+
+bool Pet::setName(const std::string& newName) {
+  std::size_t first = newName.find_first_not_of(" \t\n\r");
+
+  if (newName.empty())
+  {
+    return false;
+  }
+
+  std::size_t last = newName.find_last_not_of(" \t\n\r");
+
+  name = newName.substr(first, last - first + 1);
+
+  return true;  
+}
+
+std::string Pet::getName() const{
+  return name;
 }
 
 bool Pet::feed() {

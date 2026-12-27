@@ -43,6 +43,7 @@ void GameUI::displayMenu(const std::string& greeting) {
   std::cout << "  [3] Поиграть\n";
   std::cout << "  [4] Погладить\n";
   std::cout << "  [5] Уложить спать\n";
+  std::cout << "  [6] Изменить имя\n";
   std::cout << "  [0] Выход\n\n";
 
   std::cout << "  Выбор: ";

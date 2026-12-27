@@ -19,6 +19,9 @@ public:
 
   void displayInfo() const;
 
+  bool setName(const std::string& newName);
+  std::string getName() const;
+
   bool feed();
   bool decreaseSatiety();
   bool play();
