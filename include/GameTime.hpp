@@ -10,13 +10,11 @@ private:
   int minutes = 0;
   int dayOfWeek = 0;
 
-  bool nightPending = false;
-  bool dayAdvancedDuringNight = false;
-
-  std::chrono::steady_clock::time_point lastRealUpdate =
-      std::chrono::steady_clock::now();
+  std::chrono::system_clock::time_point lastRealUpdate =
+      std::chrono::system_clock::now();
 
   double fractionalMinutes = 0.0;
+
 public:
   void displayTime() const;
   void updateRealTime();
@@ -24,7 +22,6 @@ public:
   void sleepUntilMorning();
 
   std::string getDayOfWeek() const;
-
   std::string getPeriod() const;
 };
 
